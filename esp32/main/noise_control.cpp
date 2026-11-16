@@ -1645,6 +1645,14 @@ static char *build_register_json(void) {
                 "in seconds; a sensor with no recent reading is null.",
                 nullptr, nullptr);
 #endif
+#if CONFIG_HOMEHUB_ATOMS3U_SHT30
+    add_command(commands, "sensors.read",
+                "Read the M5Stack AtomS3U's ENV III air sensor: temperature in "
+                "degrees Celsius and relative humidity in percent. Each reading "
+                "has its age in seconds; readings are null when the SHT30 is "
+                "missing, stale, or returns an invalid measurement.",
+                nullptr, nullptr);
+#endif
 
 #if CONFIG_MUSE_WATCHER_CAMERA || CONFIG_MUSE_P4_CSI_CAMERA
     add_command(commands, "camera.capture",

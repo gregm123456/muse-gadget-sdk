@@ -87,6 +87,9 @@
 #if CONFIG_HOMEHUB_WAVESHARE_154G_SHTC3
 #include "waveshare_154g_shtc3.h"
 #endif
+#if CONFIG_HOMEHUB_ATOMS3U_SHT30
+#include "atoms3u_sht30.h"
+#endif
 #if CONFIG_MUSE_WATCHER_CAMERA
 #include "boards/watcher_camera.h"
 #define camera_capture_base64 watcher_camera_capture
@@ -2064,6 +2067,11 @@ static cJSON *on_ws_command(
         return waveshare_154g_shtc3_command();
     }
 #endif
+#if CONFIG_HOMEHUB_ATOMS3U_SHT30
+    if (strcmp(command, "sensors.read") == 0) {
+        return atoms3u_sht30_command();
+    }
+#endif
     if (strcmp(command, "device.reset_vm") == 0) {
         return queue_ws_control(WS_CONTROL_RESET_VM, NULL);
     }
@@ -2895,6 +2903,9 @@ void app_run(void) {
 #if CONFIG_HOMEHUB_WAVESHARE_154G_SHTC3
     // Before voice_init(): the voice task may use the same I2C bus.
     waveshare_154g_shtc3_init();
+#endif
+#if CONFIG_HOMEHUB_ATOMS3U_SHT30
+    atoms3u_sht30_init();
 #endif
 #if CONFIG_HOMEHUB_VOICE
     voice_init();

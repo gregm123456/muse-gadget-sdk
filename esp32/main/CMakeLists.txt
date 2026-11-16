@@ -133,6 +133,9 @@ endif()
 if(CONFIG_HOMEHUB_WAVESHARE_154G_SHTC3)
     list(APPEND GADGET_SRCS "waveshare_154g_shtc3.c")
 endif()
+if(CONFIG_HOMEHUB_ATOMS3U_SHT30)
+    list(APPEND GADGET_SRCS "atoms3u_sht30.c")
+endif()
 
 if(CONFIG_HOMEHUB_VOICE)
     list(APPEND GADGET_SRCS

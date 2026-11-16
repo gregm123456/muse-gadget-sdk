@@ -663,6 +663,13 @@ menu "ESP32 Device SDK"
             tenths of a degree Celsius. Waveshare's own SHTC3 example for this
             board subtracts 4 C, hence -40.
 
+    config HOMEHUB_ATOMS3U_SHT30
+        bool "M5Stack AtomS3U ENV III SHT30 sensor (sensors.read)"
+        depends on IDF_TARGET_ESP32S3
+        help
+            Poll the ENV III SHT30 over Grove PORT.A (SDA GPIO2, SCL GPIO1,
+            address 0x44) and report temperature and humidity with sensors.read.
+
     config HOMEHUB_DISPLAY_COMMANDS
         bool
         default y if HOMEHUB_DISPLAY

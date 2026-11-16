@@ -43,6 +43,8 @@
 #   c6-nopsram ESP32-C6 devkit without PSRAM (status LED on GPIO8, no display)
 #   espressif-s3-devkitc-1
 #              ESP32-S3-DevKitC-1 v1.1 N8R8 (status LED, no display)
+#   atoms3u-thermometer
+#              M5Stack AtomS3U with the ENV III SHT30 thermometer
 #   waveshare-c6-lcd-147
 #              Waveshare ESP32-C6-LCD-1.47 with a 172x320 status screen
 #   waveshare-s3-epaper-154
@@ -129,6 +131,12 @@ case "$BOARD" in
     DEFAULTS="$DEFAULTS;devices/sdkconfig.$BOARD"
     # The "ESP32-S3 USB Port", the chip's own USB-Serial-JTAG. The
     # USB-to-UART port works too; pass it explicitly.
+    PORTS="/dev/cu.usbmodem* /dev/ttyACM*"
+    ;;
+  atoms3u-thermometer)
+    TARGET=esp32s3
+    DEFAULTS="$DEFAULTS;devices/sdkconfig.$BOARD"
+    # AtomS3U exposes the ESP32-S3 USB Serial/JTAG interface.
     PORTS="/dev/cu.usbmodem* /dev/ttyACM*"
     ;;
   waveshare-s3-epaper-154|waveshare-s3-epaper-154g|waveshare-s3-lcd-35)
