@@ -18,5 +18,8 @@ RGB LED. It has no display or PSRAM.
   commands remain reachable while the device is idle.
 - The device needs Wi-Fi and its paired Home Link session to deliver voice
   notes. Pair it separately from other gadgets.
+- Provision a personal SDK token before pairing. The profile contains no
+  token; after flashing, send `>sdk_token=mgst_…` over USB serial and wait for
+  `@sdk_token ok` and the restart. Keep the token out of the repository.
 - French speech currently produces no transcript. Transcription is server-side;
   there is no firmware language setting.
