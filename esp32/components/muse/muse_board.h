@@ -79,6 +79,7 @@ typedef struct {
 typedef struct {
     const char *name;
     int width, height;
+    bool headless;          /* voice/input board with no UI or display */
     bool round;             /* circular panel: keep content inside the circle */
     bool epaper;            /* slow e-paper refresh: settings poll less often and skip live text */
     bool no_ring;           /* square panel: progress as a bar along the bottom edge, no ring around Muse */

@@ -87,6 +87,12 @@
 #if CONFIG_HOMEHUB_WAVESHARE_154G_SHTC3
 #include "waveshare_154g_shtc3.h"
 #endif
+#if CONFIG_HOMEHUB_ATOMS3LITE_SHT30
+#include "atoms3lite_sht30.h"
+#endif
+#if CONFIG_MUSE_BOARD_M5STACK_ATOMS3_LITE
+#include "atoms3lite_led.h"
+#endif
 #if CONFIG_MUSE_WATCHER_CAMERA
 #include "boards/watcher_camera.h"
 #define camera_capture_base64 watcher_camera_capture
@@ -2064,6 +2070,43 @@ static cJSON *on_ws_command(
         return waveshare_154g_shtc3_command();
     }
 #endif
+#if CONFIG_HOMEHUB_ATOMS3LITE_SHT30
+    if (strcmp(command, "sensors.read") == 0) {
+        return atoms3lite_sht30_command();
+    }
+#endif
+#if CONFIG_MUSE_BOARD_M5STACK_ATOMS3_LITE
+    if (strcmp(command, "led.set") == 0) {
+        cJSON *item = params ? cJSON_GetObjectItem(params, "color") : NULL;
+        if (!cJSON_IsString(item) || !item->valuestring) {
+            return command_error("invalid_argument", "color must be off, blue, or red");
+        }
+        atoms3lite_led_color_t color;
+        if (strcmp(item->valuestring, "off") == 0) {
+            color = ATOMS3LITE_LED_OFF;
+        } else if (strcmp(item->valuestring, "blue") == 0) {
+            color = ATOMS3LITE_LED_BLUE;
+        } else if (strcmp(item->valuestring, "red") == 0) {
+            color = ATOMS3LITE_LED_RED;
+        } else {
+            return command_error("invalid_argument", "color must be off, blue, or red");
+        }
+        esp_err_t err = atoms3lite_led_set(color);
+        if (err != ESP_OK) {
+            return command_error("led_failed", esp_err_to_name(err));
+        }
+        cJSON *result = cJSON_CreateObject();
+        if (!result) {
+            return command_error("out_of_memory", "could not allocate LED response");
+        }
+        if (!cJSON_AddBoolToObject(result, "ok", true) ||
+            !cJSON_AddStringToObject(result, "color", item->valuestring)) {
+            cJSON_Delete(result);
+            return command_error("out_of_memory", "could not build LED response");
+        }
+        return result;
+    }
+#endif
     if (strcmp(command, "device.reset_vm") == 0) {
         return queue_ws_control(WS_CONTROL_RESET_VM, NULL);
     }
@@ -2750,6 +2793,13 @@ void app_run(void) {
     if (!led_status_init()) {
         ESP_LOGW(TAG, "LED init failed — continuing without status LED");
     }
+#if CONFIG_MUSE_BOARD_M5STACK_ATOMS3_LITE
+    esp_err_t atoms3lite_led_err = atoms3lite_led_init();
+    if (atoms3lite_led_err != ESP_OK) {
+        ESP_LOGE(TAG, "AtomS3 Lite LED init failed: %s",
+                 esp_err_to_name(atoms3lite_led_err));
+    }
+#endif
     led_status_set_state(LED_STATE_BOOT);
 
     heap_snapshot("after config+id");
@@ -2895,6 +2945,9 @@ void app_run(void) {
 #if CONFIG_HOMEHUB_WAVESHARE_154G_SHTC3
     // Before voice_init(): the voice task may use the same I2C bus.
     waveshare_154g_shtc3_init();
+#endif
+#if CONFIG_HOMEHUB_ATOMS3LITE_SHT30
+    atoms3lite_sht30_init();
 #endif
 #if CONFIG_HOMEHUB_VOICE
     voice_init();

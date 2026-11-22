@@ -248,6 +248,7 @@ The fields of `muse_board_t`:
 | Field | Contract |
 |---|---|
 | `name`, `width`, `height` | The panel as the UI draws it |
+| `headless` | No display or UI, while retaining the input and voice pipeline |
 | `round`, `touch` | Round panel; `touch` only if `display_start` returns an input device |
 | `touch_talk` | Optional on-screen push-to-talk, alone or beside a physical talk button: the LVGL microphone sends press/release edges through the existing input handler, and an explicit screen press confirms pending pairing. Both sources share one talk state, so releasing either ends the recording. Defaults to false; requires `touch`. |
 | `keyboard` | Dedicated navigation keys: `poll_buttons` emits `MUSE_BTN_UP/DOWN/LEFT/RIGHT/ENTER/ESCAPE` presses. Enter selects and confirms pairing; Talk is not repurposed as Select while the menu is open. Defaults to false for two-button boards. |

@@ -461,6 +461,9 @@ static void check_sleep(void)
         set_asleep(false, "pairing");
         return;
     }
+#if CONFIG_MUSE_BOARD_M5STACK_ATOMS3_LITE
+    return;  /* Keep unattended sensor reads and Link commands reachable. */
+#endif
     if (muse_voice_in_call()) return;
     int after = muse_settings_sleep_s();
     float mode_t;

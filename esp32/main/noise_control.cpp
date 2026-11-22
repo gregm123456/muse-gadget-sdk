@@ -1645,6 +1645,30 @@ static char *build_register_json(void) {
                 "in seconds; a sensor with no recent reading is null.",
                 nullptr, nullptr);
 #endif
+#if CONFIG_HOMEHUB_ATOMS3LITE_SHT30
+    add_command(commands, "sensors.read",
+                "Read the ENV III SHT30 air sensor: temperature in degrees "
+                "Celsius and relative humidity in percent. Each reading has "
+                "its age in seconds; a sensor with no recent reading is null.",
+                nullptr, nullptr);
+#endif
+#if CONFIG_MUSE_BOARD_M5STACK_ATOMS3_LITE
+    cJSON *led_required = cJSON_CreateObject();
+    cJSON *led_color = cJSON_CreateObject();
+    cJSON_AddStringToObject(led_color, "type", "string");
+    cJSON_AddStringToObject(led_color, "description",
+                            "LED color: off, blue, or red.");
+    cJSON *led_colors = cJSON_CreateArray();
+    cJSON_AddItemToArray(led_colors, cJSON_CreateString("off"));
+    cJSON_AddItemToArray(led_colors, cJSON_CreateString("blue"));
+    cJSON_AddItemToArray(led_colors, cJSON_CreateString("red"));
+    cJSON_AddItemToObject(led_color, "enum", led_colors);
+    cJSON_AddItemToObject(led_required, "color", led_color);
+    add_command(commands, "led.set",
+                "Set the AtomS3 Lite's RGB LED. Voice-note recording does not "
+                "change the LED.",
+                led_required, nullptr);
+#endif
 
 #if CONFIG_MUSE_WATCHER_CAMERA || CONFIG_MUSE_P4_CSI_CAMERA
     add_command(commands, "camera.capture",

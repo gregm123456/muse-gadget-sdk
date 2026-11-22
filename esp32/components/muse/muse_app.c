@@ -86,20 +86,25 @@ void muse_app_run(const muse_board_t *board)
 #if CONFIG_MUSE_LATIN_FONT
     muse_text_keep_latin();   /* before the first caption, so it keeps its accents */
 #endif
-    muse_state_set_caption("WAKING UP...");
-    /* Before the UI: the touch boards' settings show Phone camera only when
-     * a transport is there as they're built. Its server waits for Wi-Fi. */
+    if (!board->headless) {
+        muse_state_set_caption("WAKING UP...");
+        /* Before the UI: the touch boards' settings show Phone camera only
+         * when a transport is there as they're built. Its server waits for Wi-Fi. */
 #if CONFIG_MUSE_VIDEO_WIFI
-    muse_video_wifi_start();
+        muse_video_wifi_start();
 #endif
-    ESP_ERROR_CHECK(muse_ui_start());
-    ESP_LOGI(TAG, "UI built: free internal %u", (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL));
+        ESP_ERROR_CHECK(muse_ui_start());
+        ESP_LOGI(TAG, "UI built: free internal %u",
+                 (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL));
+        /* Let the boot animation (flame ignites, eyes open) play out. */
+        vTaskDelay(pdMS_TO_TICKS(1400));
+    } else {
+        ESP_LOGI(TAG, "headless board: UI skipped");
+    }
 
     QueueHandle_t q = xQueueCreate(16, sizeof(muse_input_event_t));
     ESP_ERROR_CHECK(muse_input_start(q));
 
-    /* Let the boot animation (flame ignites, eyes open) play out. */
-    vTaskDelay(pdMS_TO_TICKS(1400));
     if (!board->audio_init && !board->mic_init) {
         ESP_LOGI(TAG, "display-only board: no microphone or speaker");
         muse_state_set_mode(MUSE_MODE_IDLE);

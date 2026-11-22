@@ -70,6 +70,7 @@ USB = {
     # Stock AtomS3 UiFlow firmware enumerates as 303a:8120; ESP-IDF firmware
     # uses the chip's USB Serial/JTAG interface (303a:1001).
     "atoms3": (USJ, (0x303A, 0x8120)),
+    "atoms3lite": (USJ, (0x303A, 0x8120)),
     "stopwatch": USJ,
     "xiao147": USJ,
     "cores3": USJ,
@@ -93,7 +94,7 @@ USB = {
 }
 # Boards whose console takes Muse's serial commands (tools/muse/chat.py). The
 # Watcher reads them on its CH342 port with MUSE_CONSOLE_UART.
-COMMANDS = ("k10", "s3", "s3n", "s3-18", "s3-216", "s3-206", "185b", "185c", "143c", "143", "146", "lilygo175", "aipi", "atk-box", "atk-box2", "box3", "c6", "c6-206", "sticks3", "watcher", "plus2", "cardputer-adv", "atoms3", "stopwatch", "xiao147", "cores3", "crowpanel-43", "core2", "fnk0104b", "jc3248w535", "lcd7", "lcd128", "lcd349", "spotpear", "vn183", "ai-passport", "echoear", "p4lcd35", "rorolee", "lcd19", "smartring-plus", "s3lcd35")
+COMMANDS = ("k10", "s3", "s3n", "s3-18", "s3-216", "s3-206", "185b", "185c", "143c", "143", "146", "lilygo175", "aipi", "atk-box", "atk-box2", "box3", "c6", "c6-206", "sticks3", "watcher", "plus2", "cardputer-adv", "atoms3", "atoms3lite", "stopwatch", "xiao147", "cores3", "crowpanel-43", "core2", "fnk0104b", "jc3248w535", "lcd7", "lcd128", "lcd349", "spotpear", "vn183", "ai-passport", "echoear", "p4lcd35", "rorolee", "lcd19", "smartring-plus", "s3lcd35")
 # Bridges that drop bytes when a whole packet arrives at once, so writes to them
 # go 64 bytes at a time at the line rate (paced_esptool.py, chat.Board.write).
 PACED = (CH342,)
